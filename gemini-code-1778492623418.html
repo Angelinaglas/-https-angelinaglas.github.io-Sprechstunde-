@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminbuchung | Friedhoff</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --friedhoff-blue: #2b388f; }
+        body { font-family: 'Inter', sans-serif; background: #f0f4f8; color: #1e293b; }
+        .font-brand { font-family: 'Urbanist', sans-serif; }
+        .bg-friedhoff { background-color: var(--friedhoff-blue); }
+        .step-hidden { display: none; }
+        .time-slot { transition: all 0.2s ease; border: 2px solid #e2e8f0; cursor: pointer; text-align: center; }
+        .time-slot.selected { background-color: var(--friedhoff-blue); color: white; border-color: var(--friedhoff-blue); }
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen py-10 px-4">
+
+    <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border-b-8 border-[#2b388f]">
+        
+        <div class="p-8 bg-white border-b border-gray-100 flex justify-center items-center">
+            <img src="https://i.postimg.cc/LhHjdB1b/X.png" alt="Friedhoff Logo" class="h-40 md:h-56 w-auto object-contain">
+        </div>
+
+        <div class="bg-[#2b388f] p-10 text-white text-center">
+            <h1 class="text-3xl font-bold font-brand mb-2">Interdisziplinäre Sprechstunde</h1>
+            <p class="text-blue-200 text-xl italic font-light">"Ihre Mobilität ist unser Weg"</p>
+        </div>
+
+        <form action="https://formspree.io/f/xjgljwzo" method="POST" class="p-8 md:p-12">
+            
+            <input type="hidden" name="_subject" value="Neue Terminanfrage: Stündliche Sprechstunde">
+
+            <div id="step-1" class="fade-in space-y-6">
+                <h3 class="text-xl font-bold text-gray-800 font-brand border-b pb-2">1. Ihre persönlichen Daten</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" name="Vorname" placeholder="Vorname" required class="w-full p-4 bg-gray-50 border rounded-2xl outline-none focus:border-blue-500 shadow-sm">
+                    <input type="text" name="Nachname" placeholder="Nachname" required class="w-full p-4 bg-gray-50 border rounded-2xl outline-none focus:border-blue-500 shadow-sm">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input type="text" name="Strasse" placeholder="Straße & Hausnummer" required class="md:col-span-2 w-full p-4 bg-gray-50 border rounded-2xl outline-none shadow-sm">
+                    <input type="text" name="Wohnort" placeholder="PLZ & Ort" required class="w-full p-4 bg-gray-50 border rounded-2xl outline-none shadow-sm">
+                </div>
+                <input type="tel" name="Telefon" placeholder="Telefonnummer" required class="w-full p-4 bg-gray-50 border rounded-2xl outline-none shadow-sm">
+                <button type="button" onclick="nextStep(2)" class="w-full bg-[#2b388f] text-white py-5 rounded-2xl font-bold text-lg shadow-lg hover:brightness-110 transition">Weiter zur Terminauswahl</button>
+            </div>
+
+            <div id="step-2" class="step-hidden fade-in space-y-6">
+                <h3 class="text-xl font-bold text-gray-800 font-brand border-b pb-2">2. Ihr Terminwunsch</h3>
+                <textarea name="Krankheitsbild" rows="3" placeholder="Grund für den Termin?" required class="w-full p-4 bg-gray-50 border rounded-2xl outline-none focus:border-blue-500 shadow-sm"></textarea>
+                <div class="space-y-4">
+                    <label class="block text-sm font-bold text-gray-500 uppercase">Wunschdatum:</label>
+                    <input type="date" name="Datum" required class="w-full p-4 bg-gray-50 border rounded-2xl outline-none shadow-sm">
+                    <label class="block text-sm font-bold text-gray-500 uppercase">Verfügbare Stunden:</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button type="button" onclick="selectTime('08:00', this)" class="time-slot p-3 rounded-xl font-semibold bg-white border">08:00</button>
+                        <button type="button" onclick="selectTime('09:00', this)" class="time-slot p-3 rounded-xl font-semibold bg-white border">09:00</button>
+                        <button type="button" onclick="selectTime('10:00', this)" class="time-slot p-3 rounded-xl font-semibold bg-white border">10:00</button>
+                        <button type="button" onclick="selectTime('11:00', this)" class="time-slot p-3 rounded-xl font-semibold bg-white border">11:00</button>
+                        <button type="button" onclick="selectTime('12:00', this)" class="time-slot p-3 rounded-xl font-semibold bg-white border">12:00</button>
+                        <button type="button" onclick="selectTime('13:00', this)" class="time-slot p-3 rounded-xl font-semibold bg-white border">13:00</button>
+                        <button type="button" onclick="selectTime('14:00', this)" class="time-slot p-3 rounded-xl font-semibold bg-white border">14:00</button>
+                        <button type="button" onclick="selectTime('15:00', this)" class="time-slot p-3 rounded-xl font-semibold bg-white border">15:00</button>
+                        <button type="button" onclick="selectTime('16:00', this)" class="time-slot p-3 rounded-xl font-semibold bg-white border">16:00</button>
+                    </div>
+                    <input type="hidden" name="Uhrzeit" id="selected-time-input" required>
+                </div>
+                <div class="flex gap-4 pt-4">
+                    <button type="button" onclick="nextStep(1)" class="w-1/3 text-gray-400 font-bold">Zurück</button>
+                    <button type="button" onclick="checkTimeSelection()" class="w-2/3 bg-[#2b388f] text-white py-5 rounded-2xl font-bold text-lg">Letzter Schritt</button>
+                </div>
+            </div>
+
+            <div id="step-3" class="step-hidden fade-in space-y-8 text-center">
+                <div class="bg-blue-50 p-6 rounded-3xl text-blue-900 text-sm border">
+                    Ihre Anfrage wird direkt an Herrn A. Glas gesendet.
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white py-6 rounded-2xl font-bold text-xl shadow-2xl">Termin jetzt anfragen</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function nextStep(s) {
+            document.querySelectorAll('[id^="step-"]').forEach(el => el.classList.add('step-hidden'));
+            document.getElementById('step-' + s).classList.remove('step-hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function selectTime(t, b) {
+            document.getElementById('selected-time-input').value = t;
+            document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+            b.classList.add('selected');
+        }
+        function checkTimeSelection() {
+            if(!document.getElementById('selected-time-input').value) { alert("Bitte Uhrzeit wählen"); return; }
+            nextStep(3);
+        }
+    </script>
+</body>
+</html>
